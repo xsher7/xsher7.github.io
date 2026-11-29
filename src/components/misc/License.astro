@@ -12,20 +12,15 @@ interface Props {
 	class: string;
 }
 
-const { title, pubDate } = Astro.props;
+const { pubDate } = Astro.props;
 const className = Astro.props.class;
 const profileConf = profileConfig;
 const licenseConf = licenseConfig;
-const postUrl = decodeURIComponent(Astro.url.toString());
+const postUrl = Astro.url.toString();
 ---
 <div class={`relative transition overflow-hidden bg-[var(--license-block-bg)] py-5 px-6 ${className}`}>
-    <div class="transition font-bold text-black/75 dark:text-white/75">
-        {title}
-    </div>
-    <a href={postUrl} class="link text-[var(--primary)]">
-        {postUrl}
-    </a>
-    <div class="flex gap-6 mt-2">
+    <div class="relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+    <div class="flex flex-wrap gap-x-6 gap-y-3">
         <div>
             <div class="transition text-black/30 dark:text-white/30 text-sm">{i18n(I18nKey.author)}</div>
             <div class="transition text-black/75 dark:text-white/75 line-clamp-2">{profileConf.name}</div>
@@ -39,5 +34,65 @@ const postUrl = decodeURIComponent(Astro.url.toString());
             <a href={licenseConf.url} target="_blank" class="link text-[var(--primary)] line-clamp-2">{licenseConf.name}</a>
         </div>
     </div>
+    <copy-post-link data-url={postUrl} class="inline-block shrink-0">
+        <button type="button" aria-label="Copy article link" title="Copy article link"
+                class="btn-regular rounded-lg h-10 px-3 gap-2 text-sm font-medium active:scale-95">
+            <span data-link-icon aria-hidden="true"><Icon name="material-symbols:link-rounded" class="text-xl" /></span>
+            <span data-link-success class="hidden" aria-hidden="true"><Icon name="material-symbols:check-rounded" class="text-xl" /></span>
+            <span data-link-label class="min-w-[4.5rem] text-center">Copy link</span>
+        </button>
+        <span role="status" class="sr-only"></span>
+    </copy-post-link>
+    </div>
     <Icon name="fa6-brands:creative-commons" class="transition text-[15rem] absolute pointer-events-none right-6 top-1/2 -translate-y-1/2 text-black/5 dark:text-white/5"></Icon>
 </div>
+
+<script>
+    class CopyPostLink extends HTMLElement {
+        private resetTimer?: number;
+
+        constructor() {
+            super();
+            this.addEventListener("click", async (event) => {
+                if (!(event.target instanceof Element) || !event.target.closest("button")) return;
+                const url = this.dataset.url;
+                const button = this.querySelector("button");
+                const icon = this.querySelector("[data-link-icon]");
+                const success = this.querySelector("[data-link-success]");
+                const status = this.querySelector("[role='status']");
+                const label = this.querySelector("[data-link-label]");
+                if (!url || !button || !icon || !success || !status || !label) return;
+                try {
+                    await navigator.clipboard.writeText(url);
+                    icon.classList.add("hidden");
+                    success.classList.remove("hidden");
+                    label.textContent = "Copied";
+                    button.title = "Link copied";
+                    button.setAttribute("aria-label", "Link copied");
+                    status.textContent = "Article link copied.";
+                    window.clearTimeout(this.resetTimer);
+                    this.resetTimer = window.setTimeout(() => {
+                        icon.classList.remove("hidden");
+                        success.classList.add("hidden");
+                        label.textContent = "Copy link";
+                        button.title = "Copy article link";
+                        button.setAttribute("aria-label", "Copy article link");
+                        status.textContent = "";
+                    }, 2000);
+                } catch {
+                    label.textContent = "Try again";
+                    button.title = "Unable to copy link";
+                    status.textContent = "Unable to copy link. Copy the address from your browser.";
+                }
+            });
+        }
+
+        disconnectedCallback() {
+            window.clearTimeout(this.resetTimer);
+        }
+    }
+
+    if (!customElements.get("copy-post-link")) {
+        customElements.define("copy-post-link", CopyPostLink);
+    }
+</script>

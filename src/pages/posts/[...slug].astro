@@ -138,7 +138,11 @@ const jsonLd = {
 
     <BackButton />
 
-    {(profileConfig.links.length > 0 || profileConfig.qq) && <section aria-label="Contact" class="card-base mb-4 px-6 md:px-9 py-4">
+    {(profileConfig.links.length > 0 || profileConfig.qq) && <section aria-label="Contact" class="card-base mb-4 px-6 md:px-9 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <h2 class="flex items-center gap-3 text-base font-medium tracking-wide text-black/75 dark:text-white/75">
+            <span aria-hidden="true" class="h-4 w-1 rounded-full bg-[var(--primary)]"></span>
+            Get in touch
+        </h2>
         <ProfileLinks />
     </section>}
 

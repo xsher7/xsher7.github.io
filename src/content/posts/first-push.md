@@ -1,5 +1,5 @@
 ---
-title: First push
+title: Initial push
 published: 2026-11-28T09:00:00+08:00
 description: 'New blog'
 image: ''
