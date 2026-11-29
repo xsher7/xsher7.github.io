@@ -1,6 +1,6 @@
 ---
 title: 'MID360-agras 从接线到点云可视化'
-published: 2026-11-28
+published: 2026-11-28T10:00:00+08:00
 description: '记录农机版 MID360 的接线、网络配置、ROS2 Jazzy 驱动与点云、IMU 可视化，以及启动和数据排查中的实际问题。'
 image: './mid360-agras-assets/cover.jpg'
 tags: [MID360, ROS2, LiDAR, IMU]
