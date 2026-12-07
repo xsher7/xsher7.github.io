@@ -1,7 +1,7 @@
 ---
-title: 'ROCK 4D 部署记录：Ubuntu 24.04、ROS2 Jazzy 与农机版 MID360'
+title: 'ROCK 4D 部署记录：Ubuntu 24.04、ROS2 Jazzy 与 MID360-agras'
 published: 2026-12-07
-description: '在 ROCK 4D 上部署农机版 MID360 驱动与 Point-LIO，记录系统安装、网络配置、ARM64 编译及运行排查。'
+description: '在 ROCK 4D 上部署 MID360-agras 驱动与 Point-LIO，记录系统安装、网络配置、ARM64 编译及运行排查。'
 image: './rock4d-assets/cover.jpg'
 tags: [ROCK 4D, ROS2, MID360, Point-LIO, ARM64]
 category: Notes
@@ -152,7 +152,7 @@ bash ~/Projects/test8916/启动-ROCK4D.sh rviz:=false
 
 ### 短时运行与资源占用记录
 
-![ROCK 4D、农机版 MID360 与 RViz 点云显示的测试现场](./rock4d-assets/test-setup.jpg)
+![ROCK 4D、MID360-agras 与 RViz 点云显示的测试现场](./rock4d-assets/test-setup.jpg)
 
 <video controls playsinline preload="metadata" style="width:100%;border-radius:0.75rem" aria-label="ROCK 4D 与 MID360 测试视频">
   <source src="/videos/rock4d-mid360-test.mp4" type="video/mp4" />

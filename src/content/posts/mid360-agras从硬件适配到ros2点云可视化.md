@@ -1,7 +1,7 @@
 ---
 title: 'MID360-agras 从接线到点云可视化'
 published: 2026-11-28T10:00:00+08:00
-description: '记录农机版 MID360 的接线、网络配置、ROS2 Jazzy 驱动与点云、IMU 可视化，以及启动和数据排查中的实际问题。'
+description: '记录 MID360-agras 的接线、网络配置、ROS2 Jazzy 驱动与点云、IMU 可视化，以及启动和数据排查中的实际问题。'
 image: './mid360-agras-assets/cover.jpg'
 tags: [MID360, ROS2, LiDAR, IMU]
 category: Notes
@@ -9,7 +9,7 @@ draft: false
 lang: zh-CN
 ---
 
-拾取了两台大疆农机版 MID360，完成了接线、网络配置、ROS2 驱动和点云、IMU 可视化。这里记录实际配置过程，以及几个的问题。
+拾取了两台大疆 MID360-agras，完成了接线、网络配置、ROS2 驱动和点云、IMU 可视化。这里记录实际配置过程，以及几个的问题。
 
 环境为 **Ubuntu 24.04 + ROS2 Jazzy**。本文使用 [mid360-agras-ros](https://gitee.com/xiaobai0818/mid360-agras-ros) 驱动，接线参考 [MID360 Agras T100 项目](https://github.com/AkiyamaYukina/mid360_agras_t100_lidar_driver)。
 
